@@ -5,7 +5,7 @@ author:
   - name: Lucas Toshio Ito
     url: https://lucastoshioito.github.io/
     orcid: 0000-0001-9713-8687
-    email: lucas.toshio@unifesp.br
+    email: lucas.toshio.ito@gmail.com
     affiliations:
       - name: Universidade Federal de São Paulo (UNIFESP)
 date: last-modified
