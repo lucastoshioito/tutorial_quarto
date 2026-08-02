@@ -1,0 +1,72 @@
+---
+title: "Document title"
+subtitle: "Optional subtitle"
+author:
+  - name: Lucas Toshio Ito
+    url: https://lucastoshioito.github.io/
+    orcid: 0000-0001-9713-8687
+    email: lucas.toshio@unifesp.br
+    affiliations:
+      - name: Universidade Federal de São Paulo (UNIFESP)
+date: today
+toc: true
+toc-location: left
+toc-title: Contents
+number-sections: false
+highlight-style: github
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    code-fold: true
+    code-tools: true
+    code-link: true
+    df-print: kable
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+Sys.setlocale("LC_TIME", "C")
+options(width = 700, height = 700)
+knitr::opts_chunk$set(
+  out.width = "100%",
+  fig.showtext = TRUE,
+  retina = 1
+)
+```
+
+# Overview
+
+Describe the purpose of the analysis and the question being addressed.
+
+# Packages
+
+```{r}
+# library(dplyr)
+# library(ggplot2)
+```
+
+# Import data
+
+```{r}
+# data <- readr::read_csv("data/input.csv")
+```
+
+# Analysis
+
+Add the analysis in small, clearly labelled sections.
+
+# Session information
+
+```{r}
+#| code-fold: true
+
+sessionInfo()
+```

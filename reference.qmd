@@ -1,0 +1,383 @@
+---
+title: "Quarto Reference"
+subtitle: "Commands and patterns worth keeping nearby"
+date: last-modified
+---
+
+This page is a compact working reference rather than a second introduction. The examples favor options that are useful in research reports, analysis notebooks, teaching material, websites, and presentations.
+
+::: {.callout-note}
+Most commands should be run from the project directory: the folder containing `_quarto.yml` or the document being rendered.
+:::
+
+# Command line
+
+Preview a project and refresh the browser when files change:
+
+```bash
+quarto preview
+```
+
+Render the complete project or a single document:
+
+```bash
+quarto render
+quarto render report.qmd
+```
+
+Render one output format when a document defines several:
+
+```bash
+quarto render report.qmd --to html
+quarto render report.qmd --to pdf
+quarto render report.qmd --to docx
+```
+
+Inspect the installation and available tools:
+
+```bash
+quarto check
+quarto --version
+```
+
+Create a new project from the terminal:
+
+```bash
+quarto create project website my-website
+quarto create project book my-book
+```
+
+# Project configuration
+
+Use `_quarto.yml` for options shared by the whole project:
+
+```yaml
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Project title"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: analysis.qmd
+        text: Analysis
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    code-copy: true
+```
+
+Document-level YAML overrides project defaults only for that file.
+
+# Useful HTML options
+
+```yaml
+format:
+  html:
+    toc: true
+    toc-location: left
+    code-fold: true
+    code-tools: true
+    code-link: true
+    code-copy: true
+    code-overflow: wrap
+    df-print: kable
+    embed-resources: true
+```
+
+`embed-resources: true` produces a portable HTML file containing its styles, scripts, and images. It is convenient for individual reports, but usually unnecessary for a website project.
+
+# Execution controls
+
+Set defaults for every executable cell:
+
+```yaml
+execute:
+  echo: true
+  warning: false
+  message: false
+  cache: false
+  freeze: auto
+```
+
+Override them for one cell:
+
+````markdown
+```{r}
+#| label: fig-example
+#| eval: false
+#| echo: false
+#| fig-cap: "Example figure"
+#| fig-alt: "Description of the figure for screen readers."
+#| fig-width: 7
+#| fig-height: 5
+
+plot(cars)
+```
+````
+
+Common cell options:
+
+| Option | Use |
+|---|---|
+| `eval: false` | Display code without running it |
+| `echo: false` | Run code but hide it |
+| `output: false` | Hide printed output |
+| `include: false` | Hide code and output completely |
+| `error: true` | Continue rendering after an intentional error |
+| `code-fold: true` | Collapse code in HTML output |
+| `classes: [important]` | Attach CSS classes to a cell |
+
+# Cache and freeze
+
+Use caching for expensive cells whose result depends mainly on their code:
+
+```yaml
+execute:
+  cache: true
+```
+
+Use `freeze` in projects when previously computed output should be reused during routine renders:
+
+```yaml
+execute:
+  freeze: auto
+```
+
+- `freeze: auto` recomputes a document when its source changes.
+- `freeze: true` preserves stored computations until explicitly refreshed.
+- Delete `_freeze/` when a complete recomputation is required.
+
+# Callouts, tabs, and columns
+
+```markdown
+::: {.callout-tip}
+Use a tip for practical advice.
+:::
+
+::: {.callout-warning}
+Use a warning for something that can invalidate an analysis.
+:::
+```
+
+Create tabbed content:
+
+```markdown
+::: {.panel-tabset}
+## R
+
+R-specific content.
+
+## Python
+
+Python-specific content.
+:::
+```
+
+Create two columns:
+
+```markdown
+:::: {.columns}
+::: {.column width="50%"}
+Content on the left.
+:::
+
+::: {.column width="50%"}
+Content on the right.
+:::
+::::
+```
+
+# Figures, tables, and cross-references
+
+Use labels beginning with `fig-` and `tbl-`:
+
+````markdown
+```{r}
+#| label: fig-scatterplot
+#| eval: false
+#| fig-cap: "Association between x and y."
+
+plot(x, y)
+```
+````
+
+Refer to the result with `@fig-scatterplot`. Tables work the same way with labels such as `tbl-summary`.
+
+Reference a section by adding an identifier:
+
+```markdown
+# Quality control {#sec-qc}
+
+See @sec-qc for the filtering procedure.
+```
+
+# Citations
+
+Add a bibliography to the document header:
+
+```yaml
+bibliography: references.bib
+csl: nature.csl
+```
+
+Then cite one or several records:
+
+```markdown
+This method was previously described [@smith2025].
+
+Several studies support this interpretation [@smith2025; @ito2026].
+```
+
+Use `nocite: '@*'` in YAML when every bibliography entry should appear even if it is not cited in the text.
+
+# Parameters
+
+Define parameters in YAML:
+
+```yaml
+params:
+  cohort: "BHRC"
+  wave: 3
+```
+
+Use them from R:
+
+```r
+cohort_name <- params$cohort
+analysis_wave <- params$wave
+```
+
+Override values when rendering:
+
+```bash
+quarto render report.qmd -P cohort:UKBB -P wave:2
+```
+
+# Profiles
+
+Profiles provide alternative project settings without duplicating the main configuration.
+
+Create `_quarto-development.yml`:
+
+```yaml
+execute:
+  cache: true
+
+format:
+  html:
+    code-fold: false
+```
+
+Render with that profile:
+
+```bash
+quarto render --profile development
+```
+
+This is useful for development versus publication settings, private versus public output, or fast versus complete computation.
+
+# Conditional content
+
+Show content only for a particular output format:
+
+```markdown
+::: {.content-visible when-format="html"}
+This appears only in HTML.
+:::
+
+::: {.content-visible when-format="pdf"}
+This appears only in PDF.
+:::
+```
+
+# Websites and navigation
+
+Useful website fields:
+
+```yaml
+website:
+  title: "Research guide"
+  site-url: "https://example.github.io/project/"
+  search: true
+  repo-url: "https://github.com/example/project"
+  repo-actions: [source, issue]
+  navbar:
+    pinned: true
+    left:
+      - index.qmd
+      - methods.qmd
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - section: "Analyses"
+        contents:
+          - analysis-one.qmd
+          - analysis-two.qmd
+```
+
+# Presentations
+
+Use RevealJS for HTML slides:
+
+```yaml
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    incremental: false
+    code-fold: false
+```
+
+Separate slides with second-level headings:
+
+```markdown
+## First slide
+
+Content.
+
+## Second slide
+
+More content.
+```
+
+# Publishing
+
+Render locally before publishing:
+
+```bash
+quarto render
+```
+
+For GitHub Pages, a workflow can render the project and deploy `_site/`. Keep generated output out of the source branch unless the chosen publishing method specifically requires it.
+
+# Troubleshooting checklist
+
+When rendering fails:
+
+1. Run `quarto check`.
+2. Restart R and render from a clean session.
+3. Confirm every file uses a relative path from the project directory.
+4. Check YAML indentation and replace tabs with spaces.
+5. Ensure cell labels are unique and contain no spaces.
+6. Confirm every package is loaded inside the document.
+7. Delete stale `_freeze/` or cache output when results do not update.
+8. Render the individual `.qmd` file to isolate project-navigation problems.
+
+# Links worth keeping
+
+- [Quarto guide](https://quarto.org/docs/guide/)
+- [HTML options](https://quarto.org/docs/reference/formats/html.html)
+- [Execution options](https://quarto.org/docs/computations/execution-options.html)
+- [Websites](https://quarto.org/docs/websites/)
+- [Cross-references](https://quarto.org/docs/authoring/cross-references.html)
+- [Parameters](https://quarto.org/docs/computations/parameters.html)
+- [Project profiles](https://quarto.org/docs/projects/profiles.html)

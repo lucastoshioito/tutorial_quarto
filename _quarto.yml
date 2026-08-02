@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - reference.qmd
+    - template.qmd
+
+website:
+  title: "Quarto Notes"
+  site-url: "https://lucastoshioito.github.io/tutorial_quarto/"
+  description: "A practical introduction to Quarto and a compact reference for reproducible documents."
+  search: true
+  repo-url: "https://github.com/lucastoshioito/tutorial_quarto"
+  repo-actions: [source, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Introduction
+      - href: reference.qmd
+        text: Reference
+      - href: template.qmd
+        text: Template
+    right:
+      - icon: github
+        href: "https://github.com/lucastoshioito/tutorial_quarto"
+        aria-label: GitHub repository
+  page-footer:
+    left: "Lucas Toshio Ito"
+    right: "Built with Quarto"
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    toc-location: left
+    toc-title: Contents
+    number-sections: false
+    highlight-style: github
+    code-copy: true
+    code-overflow: wrap
+
+execute:
+  warning: false
+  message: false
+  freeze: auto
