@@ -1,0 +1,230 @@
+---
+title: "Everyday Quarto Reference"
+subtitle: "The options and patterns I actually reuse"
+date: last-modified
+---
+
+This page is a personal working reference. It focuses on the Quarto options that recur across my research notebooks, reports, teaching material, and websites rather than trying to summarize every Quarto feature.
+
+# Render and preview
+
+Run commands from the folder containing the document or `_quarto.yml`.
+
+```bash
+# Preview a project and refresh after each saved change
+quarto preview
+
+# Render the complete project
+quarto render
+
+# Render one document
+quarto render report.qmd
+
+# Choose a specific output format
+quarto render report.qmd --to html
+quarto render report.qmd --to pdf
+quarto render report.qmd --to docx
+
+# Check the Quarto installation and its dependencies
+quarto check
+```
+
+Before sharing a report, restart R and render it from a clean session. This exposes missing packages, objects, and file paths that were available only in the interactive environment.
+
+# My usual document header
+
+The complete version is available on the [template page](template.qmd). These are the defaults I change most often:
+
+```yaml
+toc: true
+toc-location: left
+toc-title: Contents
+number-sections: false
+highlight-style: github
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    code-fold: true
+    code-tools: true
+    code-link: true
+    df-print: kable
+    embed-resources: true
+execute:
+  warning: false
+  message: false
+```
+
+Useful adjustments:
+
+- Use `code-fold: false` when the code should remain visible.
+- Remove `embed-resources: true` for large reports or website projects.
+- Add `date: today` for the render date or `date: last-modified` for the file modification date.
+
+# My setup cell
+
+```r
+#| label: setup
+#| include: false
+
+Sys.setlocale("LC_TIME", "C")
+options(width = 700, height = 700)
+knitr::opts_chunk$set(
+  out.width = "100%",
+  fig.showtext = TRUE,
+  retina = 1
+)
+```
+
+`include: false` runs the setup without displaying its code or output.
+
+# Cell options I use most
+
+Place cell options immediately below the opening code-cell line:
+
+````markdown
+```{r}
+#| label: data-summary
+#| eval: false
+#| echo: true
+#| warning: false
+
+summary(data)
+```
+````
+
+| Option | Effect |
+|---|---|
+| `echo: false` | Run the code but hide it |
+| `eval: false` | Display code without running it |
+| `output: false` | Hide printed output |
+| `include: false` | Hide both code and output |
+| `warning: false` | Hide warnings |
+| `message: false` | Hide package messages |
+| `code-fold: true` | Collapse code in HTML output |
+| `fig-width: 7` | Set figure width in inches |
+| `fig-height: 5` | Set figure height in inches |
+
+Use short, unique labels containing no spaces.
+
+# Figures and tables
+
+Figure labels begin with `fig-`:
+
+````markdown
+```{r}
+#| label: fig-mpg-weight
+#| eval: false
+#| fig-cap: "Association between vehicle weight and fuel economy."
+#| fig-alt: "Scatterplot showing lower fuel economy among heavier vehicles."
+
+plot(mtcars$wt, mtcars$mpg)
+```
+````
+
+Refer to the figure in the text with `@fig-mpg-weight`.
+
+Table labels begin with `tbl-`:
+
+````markdown
+```{r}
+#| label: tbl-summary
+#| eval: false
+#| tbl-cap: "Descriptive statistics for the analytical sample."
+
+knitr::kable(summary_table)
+```
+````
+
+Refer to it with `@tbl-summary`.
+
+# Section references
+
+Add an identifier to a heading:
+
+```markdown
+# Quality control {#sec-qc}
+```
+
+Refer to that section with `@sec-qc`.
+
+# Callouts
+
+```markdown
+::: {.callout-note}
+Background information that helps interpret the analysis.
+:::
+
+::: {.callout-tip}
+A practical recommendation or shortcut.
+:::
+
+::: {.callout-warning}
+Something that can invalidate or change the analysis.
+:::
+
+::: {.callout-important}
+A detail the reader should not miss.
+:::
+```
+
+# Relative file paths
+
+Keep paths relative to the project instead of using full computer-specific paths:
+
+```r
+# Good
+data <- readr::read_csv("data/input.csv")
+
+# Avoid
+data <- readr::read_csv("/Users/name/Documents/project/data/input.csv")
+```
+
+Store inputs, figures, and helper scripts in clearly named project folders:
+
+```text
+project/
+├── report.qmd
+├── data/
+├── figures/
+└── scripts/
+```
+
+# A small website configuration
+
+For a multi-page project, put shared settings in `_quarto.yml`:
+
+```yaml
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Project title"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: analysis.qmd
+        text: Analysis
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    code-copy: true
+```
+
+Document headers can still override these defaults when one page needs different behavior.
+
+# Documentation I return to
+
+- [Quarto guide](https://quarto.org/docs/guide/)
+- [HTML options](https://quarto.org/docs/reference/formats/html.html)
+- [Execution options](https://quarto.org/docs/computations/execution-options.html)
+- [Cross-references](https://quarto.org/docs/authoring/cross-references.html)
+- [Websites](https://quarto.org/docs/websites/)
