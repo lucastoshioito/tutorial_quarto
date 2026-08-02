@@ -26,8 +26,8 @@ website:
         href: "https://github.com/lucastoshioito/tutorial_quarto"
         aria-label: GitHub repository
   page-footer:
-    left: "Lucas Toshio Ito"
-    right: "Built with Quarto"
+    left: "Lucas Toshio Ito · Universidade Federal de São Paulo"
+    right: "[ORCID](https://orcid.org/0000-0001-9713-8687) · Built with Quarto"
 
 format:
   html:
