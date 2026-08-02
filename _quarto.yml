@@ -10,6 +10,7 @@ website:
   title: "Quarto Notes"
   site-url: "https://lucastoshioito.github.io/tutorial_quarto/"
   description: "A practical introduction to Quarto and a compact reference for reproducible documents."
+  favicon: favicon.svg
   search: true
   repo-url: "https://github.com/lucastoshioito/tutorial_quarto"
   repo-actions: [source, issue]
