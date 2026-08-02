@@ -8,17 +8,4 @@ The website has three parts:
 - **Reference:** reusable commands, YAML options, layouts, citations, parameters, profiles, and troubleshooting.
 - **Template:** a modernized version of my usual Quarto document header, ready to copy into a new analysis.
 
-The published site will be available at <https://lucastoshioito.github.io/tutorial_quarto/>.
-
-## Local preview
-
-```bash
-quarto preview
-```
-
-## Render
-
-```bash
-quarto render
-```
-
+The tutorial is available at <https://lucastoshioito.github.io/tutorial_quarto/>.
